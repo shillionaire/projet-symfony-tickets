@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <h1>Ticket n° {{ ticket.id }}</h1>
+    <dl class="panel">
+        <dt>Auteur</dt><dd>{{ ticket.author }}</dd>
+        <dt>Description</dt><dd>{{ ticket.description }}</dd>
+        <dt>Catégorie</dt><dd>{{ ticket.category }}</dd>
+        <dt>État</dt><dd>{{ ticket.status }}</dd>
+        <dt>Responsable</dt><dd>{{ ticket.assignee ?? 'Non attribué' }}</dd>
+        <dt>Ouverture</dt><dd>{{ ticket.openedAt|date('d/m/Y H:i') }}</dd>
+        <dt>Clôture</dt><dd>{{ ticket.closedAt ? ticket.closedAt|date('d/m/Y H:i') : 'Non clôturé' }}</dd>
+    </dl>
+    <a class="btn btn-primary" href="{{ path('ticket_status', {id: ticket.id}) }}">Modifier l’état</a>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a class="btn btn-secondary" href="{{ path('ticket_edit', {id: ticket.id}) }}">Modifier le ticket</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{{ path('tickets') }}">Retour</a>
+{% endblock %}

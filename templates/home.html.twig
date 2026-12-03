@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    <section class="panel">
+        <h1>Créer un ticket</h1>
+        <p>Décrivez votre demande en 20 à 250 caractères. Notre équipe la prendra en charge.</p>
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary">Envoyer la demande</button>
+        {{ form_end(form) }}
+    </section>
+{% endblock %}

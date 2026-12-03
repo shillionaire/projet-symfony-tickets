@@ -1,0 +1,15 @@
+body {
+    background: #f3f6fa;
+    color: #233047;
+}
+.panel {
+    max-width: 760px;
+    padding: 2rem;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+}
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
