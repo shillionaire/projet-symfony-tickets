@@ -1,0 +1,22 @@
+security:
+    password_hashers:
+        App\Entity\User: auto
+    providers:
+        users:
+            entity: { class: App\Entity\User, property: email }
+    firewalls:
+        main:
+            lazy: true
+            provider: users
+            form_login:
+                login_path: login
+                check_path: login
+                enable_csrf: true
+                default_target_path: tickets
+            logout:
+                path: logout
+                target: home
+                enable_csrf: true
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/tickets, roles: ROLE_STAFF }
